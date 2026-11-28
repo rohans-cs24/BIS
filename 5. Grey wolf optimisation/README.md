@@ -1,5 +1,6 @@
 # Grey Wolf Optimiser
 ## Problem statement
+https://upcommons.upc.edu/server/api/core/bitstreams/e62f4510-ca6d-4f56-abab-bd5817c50f65/content  
 the optimization of a hybrid microgrid designed to supply energy to a mining plant with a demand of 1.5 MW, connected to a weak power grid. The microgrid integrates several energy sources: solar, wind, microturbine, diesel generator, and battery storage. Energy management is optimized for a 24-hour horizon using the MultiObjective Gray Wolf Optimizer (MO-GWO). This algorithm
 allows finding optimal solutions by balancing the minimization
 of three objectives: energy generation costs, CO2 emissions, and
@@ -38,3 +39,6 @@ profiles_df = pd.DataFrame({
 
 display(profiles_df.head(24))
 ```
+
+<img width="616" height="460" alt="image" src="https://github.com/user-attachments/assets/6cb1e75c-24e0-4401-8b15-ba20e44c5052" />
+
