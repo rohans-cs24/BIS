@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Optimisation Algorithms — Pseudocode</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f8;
+      color: #202833;
+      line-height: 1.5;
+    }
+    header {
+      background: #1f2937;
+      color: white;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 6px; font-size: 26px; }
+    header p { margin: 0; color: #d1d5db; }
+    main { width: min(1000px, 92%); margin: 28px auto; }
+    .layout {
+      display: grid;
+      grid-template-columns: 245px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    nav, .content {
+      background: white;
+      border: 1px solid #e1e5e9;
+      border-radius: 10px;
+      box-shadow: 0 3px 12px rgba(20, 30, 45, .05);
+    }
+    nav { padding: 12px; }
+    nav h2 {
+      margin: 5px 8px 10px;
+      font-size: 14px;
+      color: #667085;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .nav-button {
+      display: block;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      padding: 11px 10px;
+      margin: 3px 0;
+      border-radius: 7px;
+      color: #344054;
+      font: inherit;
+      cursor: pointer;
+    }
+    .nav-button:hover { background: #f0f4f8; }
+    .nav-button.active {
+      background: #e8efff;
+      color: #174ea6;
+      font-weight: 700;
+    }
+    .content { padding: 24px; min-width: 0; }
+    .content-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    h2#algorithmTitle { margin: 0; font-size: 22px; }
+    .copy-button {
+      border: 1px solid #cbd5e1;
+      background: white;
+      color: #263445;
+      border-radius: 7px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font: inherit;
+      white-space: nowrap;
+    }
+    .copy-button:hover { background: #f3f6fa; }
+    pre {
+      margin: 0;
+      padding: 20px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      background: #f8fafc;
+      border: 1px solid #e5eaf0;
+      border-radius: 8px;
+      color: #182230;
+      font: 15px/1.75 Consolas, "Courier New", monospace;
+    }
+    .hint {
+      margin: 16px 0 0;
+      color: #667085;
+      font-size: 13px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #667085;
+      font-size: 13px;
+    }
+    @media (max-width: 700px) {
+      .layout { grid-template-columns: 1fr; }
+      nav { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+      nav h2 { grid-column: 1 / -1; }
+      .content { padding: 18px; }
+      .content-top { align-items: flex-start; }
+      h2#algorithmTitle { font-size: 19px; }
+      pre { font-size: 13px; padding: 14px; }
+    }
+    @media (max-width: 390px) {
+      nav { grid-template-columns: 1fr; }
+      .content-top { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Optimisation Algorithms</h1>
+    <p>Simple, notebook-style pseudocode for all 7 algorithms</p>
+  </header>
+
+  <main>
+    <div class="layout">
+      <nav aria-label="Choose an algorithm">
+        <h2>Algorithms</h2>
+        <button class="nav-button active" data-index="0">1. Genetic Algorithm</button>
+        <button class="nav-button" data-index="1">2. Particle Swarm</button>
+        <button class="nav-button" data-index="2">3. Ant Colony</button>
+        <button class="nav-button" data-index="3">4. Cuckoo Search</button>
+        <button class="nav-button" data-index="4">5. Grey Wolf</button>
+        <button class="nav-button" data-index="5">6. Parallel Cellular</button>
+        <button class="nav-button" data-index="6">7. Gene Expression</button>
+      </nav>
+
+      <section class="content">
+        <div class="content-top">
+          <h2 id="algorithmTitle">1. Genetic Algorithm (GA)</h2>
+          <button class="copy-button" id="copyButton" type="button">Copy pseudocode</button>
+        </div>
+        <pre id="pseudocode">Algorithm:
+
+def objective_function():
+    return objective function value
+
+Initialize:
+    population size
+    number of generations
+    mutation rate
+    crossover rate
+
+Generate:
+    random population
+
+Initialize:
+    fitness of population
+    best solution
+
+for each generation:
+    for each individual:
+        objective function() to find fitness
+        select parents based on fitness
+        perform crossover
+        perform mutation
+        generate new offspring
+        update best solution
+
+Display best solution and fitness</pre>
+        <p class="hint">Select an algorithm from the left. Use “Copy pseudocode” to copy the displayed steps.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>Single-file HTML • CSS and JavaScript included</footer>
+
+  <script>
+    const algorithms = [
+      {
+        title: "1. Genetic Algorithm (GA)",
+        code: `Algorithm:
+
+def objective_function():
+    return objective function value
+
+Initialize:
+    population size
+    number of generations
+    mutation rate
+    crossover rate
+
+Generate:
+    random population
+
+Initialize:
+    fitness of population
+    best solution
+
+for each generation:
+    for each individual:
+        objective function() to find fitness
+        select parents based on fitness
+        perform crossover
+        perform mutation
+        generate new offspring
+        update best solution
+
+Display best solution and fitness`
+      },
+      {
+        title: "2. Particle Swarm Optimisation (PSO)",
+        code: `Algorithm:
+
+def objective_function():
+    return objective function value
+
+Initialize:
+    num of particles
+    initial weight (inertia weight)
+
+Generate:
+    random position
+    random velocity
+
+Initialize:
+    personal best
+    global best
+
+for each iteration:
+    for each particle:
+        objective function() to find fitness
+        update personal best
+        update global best
+        update velocity and position
+        update global best
+
+Display global best, velocity, fitness`
+      },
+      {
+        title: "3. Ant Colony Optimisation (ACO)",
+        code: `Algorithm:
+
+def objective_function():
+    return objective function value
+
+Initialize:
+    num of ants
+    pheromone level
+    evaporation rate
+
+Generate:
+    random ant positions
+    initial pheromone values
+
+Initialize:
+    best solution
+    best fitness
+
+for each iteration:
+    for each ant:
+        construct solution using pheromone
+        objective function() to find fitness
+        update best solution
+
+    update pheromone values
+    evaporate pheromones
+    deposit new pheromones
+
+Display best solution and fitness`
+      },
+      {
+        title: "4. Cuckoo Search Optimisation (CS)",
+        code: `Algorithm:
+
+def objective_function():
+    return objective function value
+
+Initialize:
+    num of nests
+    discovery probability
+    number of iterations
+
+Generate:
+    random nest positions
+
+Initialize:
+    best nest
+    best fitness
+
+for each iteration:
+    for each nest:
+        generate new solution using Levy flight
+        objective function() to find fitness
+        select random nest
+        replace nest if new solution is better
+
+    abandon poor nests
+    generate new random nests
+    update best nest
+
+Display best nest and fitness`
+      },
+      {
+        title: "5. Grey Wolf Optimisation (GWO)",
+        code: `Algorithm:
+
+def objective_function():
+    return objective function value
+
+Initialize:
+    num of grey wolves
+    number of iterations
+    control parameter
+
+Generate:
+    random wolf positions
+
+Initialize:
+    alpha wolf
+    beta wolf
+    delta wolf
+
+for each iteration:
+    for each wolf:
+        objective function() to find fitness
+        update alpha wolf
+        update beta wolf
+        update delta wolf
+        update wolf position
+
+    decrease control parameter
+
+Display alpha wolf and fitness`
+      },
+      {
+        title: "6. Parallel Cellular Optimisation",
+        code: `Algorithm:
+
+def objective_function():
+    return objective function value
+
+Initialize:
+    population size
+    cellular grid
+    mutation rate
+    crossover rate
+
+Generate:
+    random cell positions
+
+Initialize:
+    fitness of each cell
+    best solution
+
+for each iteration:
+    for each cell in parallel:
+        select neighbouring cells
+        perform selection
+        perform crossover
+        perform mutation
+        objective function() to find fitness
+        update cell if new solution is better
+
+    update best solution
+
+Display best solution and fitness`
+      },
+      {
+        title: "7. Gene Expression Programming (GEP)",
+        code: `Algorithm:
+
+def objective_function():
+    return objective function value
+
+Initialize:
+    population size
+    chromosome length
+    number of generations
+
+Generate:
+    random chromosomes
+
+Initialize:
+    expression trees
+    fitness of population
+    best chromosome
+
+for each generation:
+    for each chromosome:
+        convert chromosome into expression tree
+        objective function() to find fitness
+        perform selection
+        perform mutation
+        perform transposition
+        perform recombination
+        update best chromosome
+
+Display best chromosome and fitness`
+      }
+    ];
+
+    const titleElement = document.getElementById("algorithmTitle");
+    const codeElement = document.getElementById("pseudocode");
+    const buttons = document.querySelectorAll(".nav-button");
+    const copyButton = document.getElementById("copyButton");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const index = Number(button.dataset.index);
+        titleElement.textContent = algorithms[index].title;
+        codeElement.textContent = algorithms[index].code;
+        buttons.forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+      });
+    });
+
+    copyButton.addEventListener("click", async () => {
+      const originalText = copyButton.textContent;
+      try {
+        await navigator.clipboard.writeText(codeElement.textContent);
+        copyButton.textContent = "Copied!";
+      } catch (error) {
+        const range = document.createRange();
+        range.selectNodeContents(codeElement);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copyButton.textContent = "Select and copy";
+      }
+      setTimeout(() => copyButton.textContent = originalText, 1600);
+    });
+  </script>
+</body>
+</html>
